@@ -12,6 +12,9 @@
 - Interactive Lessons
 - Multi Model Scanner 
 
+# Install 
+[Download Latest Release](https://github.com/jaduplansti/ohmsim/releases/download/v0.1.0/ohmsim.apk)
+
 # Run Locally 
 ```
 pip install -r requirements.txt 
