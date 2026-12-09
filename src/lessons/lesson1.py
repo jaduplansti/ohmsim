@@ -1,9 +1,7 @@
 import flet as ft
 from lessons.lesson import Lesson 
 import asyncio 
-import math 
-import flet_charts as fch
-
+import math
 
 """
     Genuinely what am i looking at..
