@@ -1,0 +1,6 @@
+flet
+requests
+google-genai
+flet-webview
+flet-lottie
+flet-camera
