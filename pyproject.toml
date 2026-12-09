@@ -13,6 +13,7 @@ dependencies = [
     "flet-webview",
     "flet-camera",
     "flet-lottie",
+    "Pillow",
     "requests"
 ]
 
