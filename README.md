@@ -1,5 +1,5 @@
-![GitHub Repo Banner](https://ghrb.waren.build/render/banner?header=+Ohmsim&bg=F38020-FBAB41&color=FFFFFF&headerfont=Permanent+Marker&support=true&watermarkpos=bottom-right)
-<!-- Created with GitHub Repo Banner by Waren Gonzaga: https://ghrb.waren.build -->
+<img width="3780" height="1890" alt="banner" src="https://github.com/user-attachments/assets/ea469c68-2216-4308-8095-d8ef5cadbad4" />
+
 
 # Ohmsim
 > A Duolingo styled app for electronics, because we love nikola tesla
