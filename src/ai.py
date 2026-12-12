@@ -7,7 +7,17 @@ from google.genai import types
 from PIL import Image
 
 SYSTEM_PROMPT = """You are an embedded systems engineer. Analyze the breadboard circuit photo and reconstruct ONLY the visibly wired components as a valid Wokwi simulation.
-
+EXTRA: 
+If your element recognition is up to 75% certainty, you may make assumptions on the wiring or pins' connections. Also include breadboards in the case you see one,
+an example of a breadboard is     { "type": "wokwi-breadboard", "id": "bb1", "top": 180, "left": 20, "attrs": {} },
+an example of a 7 segment is {
+      "type": "wokwi-7segment",
+      "id": "sevseg1",
+      "top": -120,
+      "left": 180,
+      "attrs": { "common": "cathode", "digits": "1", "color": "red" }
+    }
+    
 ### ANTI-HALLUCINATION RULES (CRITICAL)
 1. ONLY include components physically present and wired in the image. NEVER invent or add extra LEDs, resistors, or sensors that are not shown.
 2. Always include `"wokwi-arduino-uno"` (unless another microcontroller like ESP32 or Pico is clearly shown).
