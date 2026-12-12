@@ -20,9 +20,9 @@ class Snapper(ft.View):
 
         self.samples = [
             {
-                "name": "Pushbutton 2 Circuit",
+                "name": "7 display",
                 "description": "Basic Pushbutton",
-                "image": "https://hackster.imgix.net/uploads/attachments/367333/sin_titulo_iLqjfFmCsZ.png"
+                "image": "https://techatronic.com/wp-content/uploads/2021/04/IMG_20220302_130757.jpg"
             },
             {
                 "name": "Led Circuit",
@@ -51,6 +51,8 @@ class Snapper(ft.View):
                     [
                         self.create_header(),
                         ft.Container(height=15),
+                        self.createWarningHeader(),
+                        ft.Container(height = 15),
                         self.create_camera_section(),
                         ft.Container(height=15),
                         self.createModelSelection(),
@@ -70,6 +72,18 @@ class Snapper(ft.View):
 
     def did_mount(self):
         self.page.run_task(self.init_camera)
+
+    def createWarningHeader(self):
+        return ft.Container(
+            content = ft.Row(controls = [
+                ft.Icon(ft.Icons.WARNING),
+                ft.Text("Highly Experimental!")
+            ]),
+            expand = True,
+            border_radius = 2,
+            bgcolor = "#fe5f1d",
+         
+        )
 
     async def init_camera(self):
         try:

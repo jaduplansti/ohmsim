@@ -11,6 +11,7 @@ class SnapperLesson(ft.View):
         self.wowki = Wowki()
         self.analysis_ref = ft.Ref[ft.Markdown]()
         self.component_ref = ft.Ref[ft.Markdown]()
+        self.issues_ref = ft.Ref[ft.Markdown]()
 
         self.controls = [
             ft.SafeArea(
@@ -23,6 +24,8 @@ class SnapperLesson(ft.View):
                         self.wowki.webview_container,
                         ft.Container(height=20),
                         self.createMarkdown("Components", self.component_ref),
+                        ft.Container(height = 20),
+                        self.createMarkdown("Issues", self.issues_ref),
                         ft.Container(height=30)
                     ],
                     spacing=0,
@@ -147,5 +150,7 @@ class SnapperLesson(ft.View):
     def update_circuit(self, page, lesson):
         self.analysis_ref.current.value = lesson.get("analysis")
         self.component_ref.current.value = lesson.get("components")
+        self.issues_ref.current.value = lesson.get("issues")
+
         page.run_task(self.wowki.inject_diagram, lesson.get("diagram_json"))
         page.run_task(self.wowki.inject_code, lesson.get("code"))

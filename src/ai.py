@@ -7,8 +7,8 @@ from google.genai import types
 from PIL import Image
 
 SYSTEM_PROMPT = """You are an embedded systems engineer. Analyze the breadboard circuit photo and reconstruct ONLY the visibly wired components as a valid Wokwi simulation.
-EXTRA: 
-If your element recognition is up to 75% certainty, you may make assumptions on the wiring or pins' connections. Also include breadboards in the case you see one,
+EXTRA:          
+If your element recognition is up to 75 percent certainty, you may make assumptions on the wiring or pins' connections for instance, you can identify how it works and what it should do but the wiring to the pins are not clear; you may make assumptions on how to build those wirings in order for it to work. Also include breadboards in the case you see one,
 an example of a breadboard is     { "type": "wokwi-breadboard", "id": "bb1", "top": 180, "left": 20, "attrs": {} },
 an example of a 7 segment is {
       "type": "wokwi-7segment",
@@ -83,6 +83,7 @@ Respond ONLY with valid JSON:
   },
   "components": "list of components, just bullet points in markdown no extra words",
   "code": "minimal working firmware code for ONLY the detected components, no comments"
+  "issues" : "issues with the circuit, make it educational"
 }"""
 
 
@@ -140,5 +141,5 @@ class Ai:
         print(json.dumps(data["diagram_json"], indent=2), flush=True)
         print("\n=== CODE ===", flush=True)
         print(data["code"], flush=True)
-
+        print(data["issues"])
         return data

@@ -17,15 +17,16 @@ from user import User
 
 def createAppBar():
     return ft.AppBar(
-        leading=ft.Icon(ft.Icons.BOOK),
-        title="OHMSIM",
+        leading_width = 150,
+        leading=ft.Container(padding = ft.Padding.only(left = 20), content = ft.Image(src = "banner.png", fit = ft.BoxFit.CONTAIN, width = 500, height = 500)),
         actions_padding=15,
+        bgcolor = "#fe5f1d",
         actions=[
             ft.Row(
                 controls=[
                     ft.Row(
                         controls=[
-                            ft.Icon(ft.Icons.CALENDAR_TODAY, size=28, color=ft.Colors.BLUE_400),
+                            ft.Icon(ft.Icons.CALENDAR_TODAY, size=28, color=ft.Colors.WHITE),
                             ft.Text("1", size=20, weight=ft.FontWeight.BOLD)
                         ],
                         spacing=5,
@@ -101,7 +102,10 @@ def main(page: ft.Page):
 
     appbar = createAppBar()
     page.theme_mode = ft.ThemeMode.DARK 
-
+    page.dark_theme = ft.Theme(
+        color_scheme_seed=ft.Colors.ORANGE,
+        surfaces=ft.ThemeSurfaces.TONAL,
+    )
     page.on_route_change = route_changed
     page.navigate("/dashboard")
     route_changed()

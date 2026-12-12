@@ -28,7 +28,7 @@ class Dashboard(ft.View):
 
         self.floating_action_button = self.createFloatingButton()
         self.floating_action_button_location = ft.FloatingActionButtonLocation.CENTER_FLOAT
-
+        
     def createMainColumn(self):
         return ft.Column(
             controls = [
@@ -42,6 +42,7 @@ class Dashboard(ft.View):
                             ),
                             padding = 20,
                         ),
+    
                         self.createLessonsColumn(),
             ],
             spacing = 15,
@@ -76,15 +77,15 @@ class Dashboard(ft.View):
                 controls=[
                     ft.Container(
                         content=ft.Icon(ft.Icons.ELECTRICAL_SERVICES, size=30),
-                        bgcolor=ft.Colors.BLUE_50,
+                        bgcolor=ft.Colors.ORANGE_300,
                         padding=15,
                         border_radius=12,
                     ),
                     ft.Column(
                         controls=[
-                            ft.Text(title, weight=ft.FontWeight.BOLD, size=16),
-                            ft.Text(subtitle, size=12, color=ft.Colors.GREY_600),
-                            ft.Text(amount, size=11, color=ft.Colors.BLUE_400),
+                            ft.Text(title, weight=ft.FontWeight.BOLD, color = "#fe5f1d", size=16),
+                            ft.Text(subtitle, size=12, color="#fe5f1d"),
+                            ft.Text(amount, size=11, color=ft.Colors.GREY_400),
                         ],
                         spacing=5,
                         expand=True,
@@ -95,7 +96,7 @@ class Dashboard(ft.View):
             ),
             padding=15,
             border_radius=15,
-            bgcolor=ft.Colors.SURFACE,
+            bgcolor=ft.Colors.WHITE,
             border=ft.Border.all(1, ft.Colors.GREY_300),
             on_click = lambda: self.showLessonPreview(title, subtitle, amount, index),
         )
